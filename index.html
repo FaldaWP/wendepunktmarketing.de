@@ -822,7 +822,7 @@
         /* Zweite Collage versetzt starten (anderer Bildausschnitt) */
         #einblicke-2 .collage-track { animation-delay: -41s; }
         /* ============================================
-           NEUESTE PRODUKTIONEN (helles Band, 2 Querformat-Videos)
+           NEUESTE PRODUKTIONEN (helles Band: Recap hochkant links, rechts Launch und AG1 quer)
            ============================================ */
         /* hell statt schwarz (Ferris 11.11.: „das Schwarz ist mir zu doll“); dunkel bleiben nur die Videokacheln */
         .highlights { position: relative; overflow: hidden; background: var(--color-bg); color: var(--color-text); padding: clamp(52px, 6.5vw, 88px) 0 clamp(44px, 5.5vw, 72px); }
@@ -834,14 +834,21 @@
         .hl-sub { font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #8A8A8A; }
         .hl-sub .grad { white-space: nowrap; }
         .hl-sub .grad { background: linear-gradient(100deg, #F5A623 0%, #EB5E28 92%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-        .hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+        /* Aufbau wie das Bento auf referenzen.html: 427:655 bei 22px Abstand, dann sind die Querkacheln genau 16:9 (Ferris, 03.12.2026) */
+        .hl-grid { display: grid; grid-template-columns: minmax(0, 427fr) minmax(0, 655fr); grid-template-rows: 1fr 1fr; gap: 22px; }
+        .hl-tile--hoch { grid-column: 1; grid-row: 1 / 3; }
+        .hl-tile--quer { grid-column: 2; }
         .hl-tile { position: relative; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 18px 44px rgba(0,0,0,0.18); transition: transform 0.3s, box-shadow 0.3s; }
         .hl-tile:hover { transform: translateY(-4px); box-shadow: 0 26px 56px rgba(0,0,0,0.24); }
         .hl-tile .ref-media { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+        .hl-tile--hoch .ref-media { aspect-ratio: 9 / 16; }
+        .hl-tile--quer .ref-media { position: absolute; inset: 0; aspect-ratio: auto; }
         .hl-tile video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
         .hl-tile .ref-play { position: absolute; inset: 0; z-index: 3; border: none; padding: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; background: transparent; transition: opacity 0.3s; }
         .hl-tile .ref-play::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.82) 100%); }
         .hl-tile .ref-play-icon { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.32); transition: transform 0.3s, background 0.3s; }
+        .hl-tile--hoch .ref-play-icon { top: 66%; } /* unter dem Gesicht auf dem Vorschaubild */
+        .hl-tile--hoch .ref-play::before { background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.62) 82%, rgba(0,0,0,0.88) 100%); }
         .hl-tile:hover .ref-play-icon { transform: translate(-50%, -50%) scale(1.09); background: #fff; }
         .hl-tile .ref-play-icon svg { width: 24px; height: 24px; margin-left: 3px; fill: var(--color-accent-dark); }
         .hl-tile .ref-play.is-gone { opacity: 0; pointer-events: none; }
@@ -861,8 +868,11 @@
             .hl-tile .ref-play-icon { width: 54px; height: 54px; }
         }
         @media (max-width: 700px) {
-            .hl-grid { grid-template-columns: 1fr; gap: 14px; }
-            .hl-tile .ref-play-icon { top: 38%; }
+            .hl-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 14px; }
+            .hl-tile--hoch, .hl-tile--quer { grid-column: 1; grid-row: auto; }
+            .hl-tile--hoch { width: min(100%, 360px); justify-self: center; }
+            .hl-tile--quer .ref-media { position: relative; aspect-ratio: 16 / 9; }
+            .hl-tile--quer .ref-play-icon { top: 38%; }
         }
         /* CTA nach der Case Study / Collage */
         .pre-cta { padding: clamp(28px, 4vw, 56px) 0 0; background: #FFFFFF; }
@@ -2738,7 +2748,7 @@
         </div>
     </section>
 
-    <!-- ========== NEUESTE PRODUKTIONEN (AG1 × Hyrox, TWLV / Agit Kabayel) ========== -->
+    <!-- ========== NEUESTE PRODUKTIONEN (TWLV-Launch, Recap TWLV × DAZN, AG1 × Hyrox) ========== -->
     <section class="highlights" id="neueste-produktionen" aria-labelledby="hl-title">
         <div class="container">
             <div class="hl-head reveal">
@@ -2746,23 +2756,39 @@
                 <p class="hl-sub">Vom lokalen Betrieb bis zum <span class="grad">Box-Weltmeister.</span></p>
             </div>
             <div class="hl-grid reveal">
-                <article class="hl-tile">
+                <article class="hl-tile hl-tile--quer">
                     <div class="ref-media">
-                        <video preload="none" playsinline controls poster="videos/referenzen/twlv-teaser.webp">
-                            <source src="videos/referenzen/twlv-teaser.mp4" type="video/mp4">
+                        <video preload="none" playsinline controls poster="videos/referenzen/twlv-launch.webp">
+                            <source src="videos/referenzen/twlv-launch.mp4" type="video/mp4">
                         </video>
-                        <span class="ref-time">0:16</span>
-                        <button class="ref-play" aria-label="Video abspielen: Markenfilm mit Agit Kabayel">
+                        <span class="ref-time">0:45</span>
+                        <button class="ref-play" aria-label="Video abspielen: Launch-Film für TWLV">
                             <span class="ref-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
                         </button>
                         <div class="hl-info">
                             <div class="hl-tagline">Werbespot · TWLV</div>
-                            <h3>Markenfilm mit Agit Kabayel</h3>
-                            <p>WBC-Weltmeister im Schwergewicht und Mitgründer von TWLV: Boxen, Fokus, Wille im Schwarz-Weiß-Look.</p>
+                            <h3>Launch-Film für TWLV</h3>
+                            <p>Boxen, Fokus, Produkt: der Film zum Markenstart mit Agit Kabayel, <span style="white-space:nowrap">WBC-Weltmeister</span> im Schwergewicht und Mitgründer von TWLV.</p>
                         </div>
                     </div>
                 </article>
-                <article class="hl-tile">
+                <article class="hl-tile hl-tile--hoch">
+                    <div class="ref-media">
+                        <video preload="none" playsinline controls poster="videos/referenzen/twlv-dazn-recap.webp">
+                            <source src="videos/referenzen/twlv-dazn-recap.mp4" type="video/mp4">
+                        </video>
+                        <span class="ref-time">0:10</span>
+                        <button class="ref-play" aria-label="Video abspielen: Fightnight-Recap">
+                            <span class="ref-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+                        </button>
+                        <div class="hl-info">
+                            <div class="hl-tagline">Event · TWLV × DAZN</div>
+                            <h3>Fightnight-Recap</h3>
+                            <p>Der Kampfabend von Agit Kabayel in 10 Sekunden: erst die Lounge, dann der Ring.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="hl-tile hl-tile--quer">
                     <div class="ref-media">
                         <video preload="none" playsinline controls poster="videos/referenzen/ag1-hyrox-hype-edit-2.webp">
                             <source src="videos/referenzen/ag1-hyrox-hype-edit.mp4" type="video/mp4">
